@@ -2,7 +2,8 @@
 
 This repository holds the code and the data behind the article "A closed-form error law for reusing a characteristic-mode basis on a
 modified scatterer" (see `CITATION.cff`). It contains the solvers, the code of the law, the stored results and the scripts which
-produce every figure, every table and every number quoted in the article.
+produce every figure, every numerical table and every number quoted in the article. Table S14 of the supplementary
+material is a list of criteria and is written by hand.
 
 The article studies the reuse of the characteristic-mode (CM) basis of a reference scatterer A on a modified scatterer B. A is a
 perfectly conducting strip (2-D) or square plate (3-D). B is A with a flap of length Δ at one edge, at the angle γ = πp. The error of
