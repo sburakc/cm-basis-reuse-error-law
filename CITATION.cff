@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or the data, please cite the article below."
+title: "A closed-form error law for reusing a characteristic-mode basis on a modified scatterer: code and data"
+type: software
+authors:
+  - family-names: "Celik"
+    given-names: "Suleyman Burak"
+    affiliation: "Secretariat of Defence Industries (SSB)"
+    orcid: "https://orcid.org/0000-0001-9081-1146"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/sburakc/cm-basis-reuse-error-law"
+keywords:
+  - characteristic modes
+  - method of moments
+  - edge diffraction
+  - computational electromagnetics
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Celik"
+      given-names: "Suleyman Burak"
+      affiliation: "Secretariat of Defence Industries (SSB)"
+      orcid: "https://orcid.org/0000-0001-9081-1146"
+  title: "A closed-form error law for reusing a characteristic-mode basis on a modified scatterer"
+  journal: "Journal of Computational Physics"
+  status: submitted
