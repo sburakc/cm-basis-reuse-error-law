@@ -8,6 +8,7 @@ authors:
     affiliation: "Secretariat of Defence Industries (SSB)"
     orcid: "https://orcid.org/0000-0001-9081-1146"
 version: "1.0.0"
+doi: "10.5281/zenodo.24860981"
 license: MIT
 repository-code: "https://github.com/sburakc/cm-basis-reuse-error-law"
 keywords:
