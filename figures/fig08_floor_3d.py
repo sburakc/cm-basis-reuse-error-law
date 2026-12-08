@@ -51,8 +51,8 @@ bx.set_xlim(0.017, 0.235)
 bx.set_xticks([0.02, 0.05, 0.1, 0.2]); bx.set_xticklabels(["0.02", "0.05", "0.1", "0.2"])
 bx.xaxis.set_minor_formatter(__import__("matplotlib").ticker.NullFormatter())
 bx.legend(handles=[Line2D([], [], marker="o", ls="-", lw=style.STRIP, color=style.DARKGREY, mfc="white", ms=3.0, label="mesh level 2"),
-                   Line2D([], [], ls=style.DASHED, lw=0.6, color=style.DARKGREY, label="mesh level 1")], loc="upper left", ncol=2)
-style.panel_letter(bx, "b", x=0.955, y=0.6)
+                   Line2D([], [], ls=style.DASHED, lw=0.6, color=style.DARKGREY, label="mesh level 1")], loc="upper left", ncol=2, **style.LEGEND_BACKGROUND)   # 2026-12-05: 0.5 pt between the vertical line at Delta = 0.05 and the legend text
+style.panel_letter(bx, "b", x=0.955, y=0.7)   # 2026-12-05: away from the grey +5 % line
 style.save(fig, "fig08_floor_3d")
 for a, v in summary.items():
     print(a, v)

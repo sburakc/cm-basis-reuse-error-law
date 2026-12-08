@@ -28,7 +28,7 @@ for th, clr, mk in zip((0.0, 30.0, 60.0), style.COLORS3, style.MARKER3):
     bx.loglog(D, np.abs(Cy / Cm - 1) * 100, marker=mk, ls="-", lw=style.STRIP, color=clr, mfc="white", ms=3.0)
     bx.loglog(D, np.abs(C1 / Cm - 1) * 100, ls=style.DASHED, lw=style.STRIP, color=clr)
     summary[th] = dict(C0=C0, C1=C1, P1_percent=[float("%.3g" % v) for v in np.abs(C1 / Cm - 1) * 100], sa_percent=[float("%.3g" % v) for v in np.abs(Cy / Cm - 1) * 100])
-h = [Line2D([], [], marker=mk, ls="-", color=c, mfc=c, label=r"$\theta_i=%d^\circ$" % th) for th, c, mk in zip((0, 30, 60), style.COLORS3, style.MARKER3)]
+h = [Line2D([], [], marker=mk, ls="-", color=c, mfc=c, label=r"$\theta_i=%d^{\!\circ}$" % th) for th, c, mk in zip((0, 30, 60), style.COLORS3, style.MARKER3)]
 h += [Line2D([], [], marker="o", ls="-", color=style.DARKGREY, mfc=style.DARKGREY, label="MoM"),
       Line2D([], [], marker="o", ls=style.DASHED, color=style.DARKGREY, mfc="white", label="semi-analytic form"),
       Line2D([], [], ls=style.DASHDOT, lw=0.8, color=style.DARKGREY, label=r"$C_{\mathrm{TE}}^{(1)}$ (fixed before the runs)"),

@@ -25,11 +25,13 @@ def ar(keyname, lower=None):
 
 
 fig, ax = style.figure(7.6, 1)
-series = (("dF_pilot4_inner", ("0.02", "0.01", "0.005"), style.BLUE, "-", "o", "first code, structured family"),
-        ("dF_NG_inner", ("0.02", "0.01"), style.GREEN, style.DASHDOT, "D", "second code, unstructured family"))
+# 2026-12-05: the circle and diamond series are shifted by a factor along the h axis (the bars are not hidden under the triangles); the triangles are at the true h
+KAY = 1.04
+series = (("dF_pilot4_inner", ("0.02", "0.01", "0.005"), style.BLUE, "-", "o", "first code, structured family", 1 / KAY),
+        ("dF_NG_inner", ("0.02", "0.01"), style.GREEN, style.DASHDOT, "D", "second code, unstructured family", KAY))
 summary = {}
-for keyname, hs, clr, ls, mk, name in series:
-    lo = np.array([ar(keyname, h)[0] for h in hs]); hi = np.array([ar(keyname, h)[1] for h in hs]); x = np.array([float(h) for h in hs])
+for keyname, hs, clr, ls, mk, name, kay in series:
+    lo = np.array([ar(keyname, h)[0] for h in hs]); hi = np.array([ar(keyname, h)[1] for h in hs]); x = np.array([float(h) for h in hs]) * kay
     ax.loglog(x, hi, color=clr, ls=ls, marker=mk, mfc=clr, zorder=3, label=name)
     ax.vlines(x, lo, hi, color=clr, lw=0.6, zorder=2)
     summary[keyname] = [float("%.3g" % v) for v in hi]
@@ -44,7 +46,10 @@ lo2, hi2 = ar("dF_extrap_value")
 ax.errorbar([0.0027], [hi2], yerr=[[hi2 - lo2], [0]], color=style.DARKGREY, marker="s", mfc="white", ls="None", elinewidth=0.6, capsize=0, zorder=4, label="between the codes, extrapolated")
 summary["finest"] = (lo, hi); summary["outer"] = (lo2, hi2)
 xx = np.array([0.0045, 0.022]); ax.loglog(xx, 0.012 * xx / 0.022, color=style.LIGHTGREY, lw=0.6, zorder=0)
-ax.text(0.0125, 0.0082, "first order", fontsize=9, color=style.DARKGREY, ha="left", va="bottom")
+ax.text(0.0125, 0.0106, "first order", fontsize=9, color=style.DARKGREY, ha="left", va="bottom")   # 2026-12-05: above the line
+# the abscissa of the squares is representative (finest levels / extrapolation): small label
+ax.text(0.0036, hi * 1.16, "finest", fontsize=9, color=style.DARKGREY, ha="center", va="bottom")
+ax.text(0.0027, hi2 * 1.16, "extrap.", fontsize=9, color=style.DARKGREY, ha="center", va="bottom")
 ax.set_xlim(0.0022, 0.026); ax.set_ylim(2.5e-4, 6e-2)
 ax.set_xticks([0.0025, 0.005, 0.01, 0.02]); ax.set_xticklabels(["0.0025", "0.005", "0.01", "0.02"]); ax.minorticks_off()
 ax.set_yticks([1e-3, 1e-2]); ax.set_yticklabels([r"$10^{-3}$", r"$10^{-2}$"])

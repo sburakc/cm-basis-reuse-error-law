@@ -29,13 +29,13 @@ for i, mk, mfc in BG:
     summary["E%d" % (i + 1)] = dict(route_i_N35=float("%.4g" % ei[34, i]), route_ii_N35=float("%.3g" % eii[34, i]), route_ii_N70=float("%.3g" % eii[69, i]))
 ax.axhline(1.0, color=style.DARKGREY, lw=0.5, ls=(0, (1, 2)), zorder=1)
 ax.axvline(k["N_a"], color=style.DARKGREY, lw=0.5, ls=(0, (1, 2)), zorder=1)
-ax.set_xlim(0, 88); ax.set_ylim(1e-6, 3e2)
+ax.set_xlim(0, 88); ax.set_ylim(1e-7, 3e2)   # 2026-12-05: the B modes fall below 1e-6 for N = 82-86 (smallest 1.7e-7)
 ax.set_yticks([1e-6, 1e-4, 1e-2, 1, 1e2])
 ax.set_xlabel(r"number of modes $N$"); ax.set_ylabel(r"$\varepsilon/\tau$")
 ax.legend(handles=[Line2D([], [], ls="-", color=style.CINNABAR, label=r"modes of $A$, reused"),
                    Line2D([], [], ls=style.DASHED, color=style.BLUE, label=r"modes of $B$"),
                    Line2D([], [], marker="o", ls="-", color=style.DARKGREY, mfc=style.DARKGREY, label="E1"),
-                   Line2D([], [], marker="s", ls="-", color=style.DARKGREY, mfc="white", label="E4")], loc="lower left", ncol=2)
+                   Line2D([], [], marker="s", ls="-", color=style.DARKGREY, mfc="white", label="E4")], loc="lower left", ncol=2, **style.LEGEND_BACKGROUND)   # 2026-12-05: the N_a line does not cross the legend
 style.panel_letter(ax, "a", x=0.955)
 
 a = k["iva"]["35"]; ra = np.array(a["r"]); ea = np.array(a["eps"]) / tau

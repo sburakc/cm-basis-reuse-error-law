@@ -56,7 +56,7 @@ def J(*route):
 def build():
     plt.rcParams.update({
         "font.family": "cmr10", "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True, "axes.unicode_minus": False,
-        "font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 9, "ytick.labelsize": 9, "legend.fontsize": 9,
+        "font.size": 10, "axes.labelsize": 10, "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9,
         "axes.linewidth": 0.6, "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.minor.width": 0.4, "ytick.minor.width": 0.4,
         "xtick.direction": "in", "ytick.direction": "in", "xtick.top": True, "ytick.right": True,
         "lines.linewidth": THICK, "lines.markersize": MARKER_PT, "lines.markeredgewidth": 0.8,
@@ -86,8 +86,44 @@ def strip_axis(ax, lower=1e-3, upper=1e2, lbl="difference (%)"):
     ax.set_ylabel(lbl)
 
 
+# Legend background: for figures in which vertical marker lines (such as N_a) pass through the legend; no frame line, white and opaque background (2026-12-05)
+LEGEND_BACKGROUND = dict(frameon=True, facecolor="white", edgecolor="none", framealpha=1.0)
+
+LETTER_GAP_PT = 2.5   # smallest gap between the panel letter and the end of an inward tick (pt); 2026-12-05, second check B14-0
+
+
 def panel_letter(ax, letter, x=0.012, y=0.94, **kw):
-    ax.text(x, y, "(%s)" % letter, transform=ax.transAxes, ha="left", va="top", fontsize=10, **kw)
+    """Panel letter. If x > 0.5 the letter is right-aligned (ha="right"). Its final place is set by letter_place() inside save():
+    the letter stays at least (tick length + LETTER_GAP_PT) away from every frame line."""
+    t = ax.text(x, y, "(%s)" % letter, transform=ax.transAxes, ha="right" if x > 0.5 else "left", va="top", fontsize=10, **kw)
+    t._panel_letter = True
+    return t
+
+
+def letter_place(fig):
+    """Moves the panel letters away from the frame and from inward ticks (only if needed, by the smallest shift)."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    px = fig.dpi / 72.0
+    need = (max(plt.rcParams["xtick.major.size"], plt.rcParams["ytick.major.size"]) + LETTER_GAP_PT) * px
+    for ax in fig.axes:
+        A = ax.bbox
+        for t in ax.texts:
+            if not getattr(t, "_panel_letter", False):
+                continue
+            b = t.get_window_extent(r)
+            dx = dy = 0.0
+            if b.x1 > A.x1 - need:
+                dx = (A.x1 - need) - b.x1
+            elif b.x0 < A.x0 + need:
+                dx = (A.x0 + need) - b.x0
+            if b.y0 < A.y0 + need:
+                dy = (A.y0 + need) - b.y0
+            elif b.y1 > A.y1 - need:
+                dy = (A.y1 - need) - b.y1
+            if dx or dy:
+                x, y = t.get_position()
+                t.set_position((x + dx / A.width, y + dy / A.height))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -178,6 +214,7 @@ def check(fig, name, margin_px=1.0):
 def save(fig, name, compress=True):
     if compress:
         fig.tight_layout(pad=0.3, h_pad=0.25)
+    letter_place(fig)
     s = check(fig, name)
     os.makedirs(OUTDIR, exist_ok=True)
     fig.savefig(os.path.join(OUTDIR, name + ".pdf"))

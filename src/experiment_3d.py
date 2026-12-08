@@ -199,7 +199,7 @@ def edge_functional(A, m_list=(2, 3, 4, 5, 6)):
     LJm = np.zeros((len(m_list), ny, N)); LQm = np.zeros((len(m_list), ny, N))
     for s in range(2):
         Tn = mesh.tri_pm[:, s]
-        cJ = -mesh.pref[:, s] * mesh.field[Tn] * mesh.pc[:, s, 1]
+        cJ = -mesh.pref[:, s] * mesh.area[Tn] * mesh.pc[:, s, 1]
         cQ = -mesh.sign[s] * mesh.extn
         for im, m in enumerate(m_list):
             ok = ci[Tn] >= nx - m

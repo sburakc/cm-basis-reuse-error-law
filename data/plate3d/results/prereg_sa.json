@@ -1,6 +1,6 @@
 {
  "date_start": "2026-12-03 17:54:47",
- "rule": "prereg.json 'O3-SA' rule; m = 2..6 linear fit crossing; unchanged",
+ "rule": "rule 'O3-SA' of prereg.json; m = 2..6, value at zero of the linear fit; unchanged",
  "Delta": [
   0.02,
   0.035,

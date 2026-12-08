@@ -25,7 +25,7 @@ for name in sys.argv[3:]:
     gs = [abs(ne.backscatter(Y, rhi[i], ehi[i], r["I"][:, i])) for i in range(len(NAME))]
     out = dict(mesh=name, order=order, bonus=bonus, date=time.strftime("%F %T"), excitation=NAME, triangle=int(len(z["T"])), node=int(len(z["V"])),
                free=int(len(Y["free"])), asym=Y["asym"], tau=list(r["tau"]), normF=list(r["normF"]), optical=list(r["optical"]),
-               optical_dev_max=float(np.abs(r["optical"] - 1).max()), residual=r["residual"], field=r["field"], backscatter_abs=gs,
+               optical_dev_max=float(np.abs(r["optical"] - 1).max()), residual=r["residual"], area=r["area"], backscatter_abs=gs,
                elapsed_s=time.time() - t0, memory_max_GB=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e9)
     outbase = os.path.join(THIS, "..", "results", "ng_%s_o%d_b%d" % (name, order, bonus))
     json.dump(out, open(outbase + ".json", "w"), indent=1, default=float)

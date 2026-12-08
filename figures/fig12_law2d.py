@@ -13,7 +13,7 @@ import style
 d = style.J("studies", "results", "g1_comparison_2d.json")
 FLAT = (("o_second", "two-term form", style.DARKGREY, style.DASHDOT, "s"),
        ("o_static", "static K-matrix", style.GREEN, style.DASHDOT, "D"),
-       ("o_full", "full law", style.CINNABAR, "-", "o"))
+       ("o_full", "complete law", style.CINNABAR, "-", "o"))
 fig, axs = style.figure(11.0, 2)
 summary = {}
 for ax, pol, letter in zip(axs, ("TM", "TE"), "ab"):
@@ -26,13 +26,13 @@ for ax, pol, letter in zip(axs, ("TM", "TE"), "ab"):
         ax.loglog(Ds, tab.max(axis=1), color=clr, ls=ls, marker=mk, mfc="white" if keyname != "o_full" else clr, zorder=3)
         summary[(pol, keyname)] = [float("%.3g" % v) for v in tab.max(axis=1)]
     ax.axhline(2.0, color=style.LIGHTGREY, lw=0.6, ls=(0, (1, 2)), zorder=0)
-    ax.set_ylim(3e-3, 2e2)
+    ax.set_ylim(1e-3, 5e2)   # 2026-12-05: the panel letter and the TM/TE text stay above the data
     ax.set_yticks([1e-2, 1e-1, 1e0, 1e1, 1e2]); ax.set_yticklabels(["0.01", "0.1", "1", "10", "100"])
     ax.set_ylabel("deviation from MoM (%)")
     style.panel_letter(ax, letter, x=0.955)
     ax.text(0.90, 0.93, pol, transform=ax.transAxes, ha="right", va="top")
 h = [Line2D([], [], color=c, ls=ls, marker=mk, mfc="white" if k != "o_full" else c, label=name) for k, name, c, ls, mk in FLAT]
-h.append(Line2D([], [], color=style.DARKGREY, lw=0.5, alpha=0.55, label=r"$\theta_i=0^\circ,30^\circ,60^\circ$"))
+h.append(Line2D([], [], color=style.DARKGREY, lw=0.5, alpha=0.55, label=r"$\theta_i=0^{\!\circ},30^{\!\circ},60^{\!\circ}$"))
 axs[0].legend(handles=h, loc="upper left", ncol=2)
 axs[1].set_xlabel(r"$\Delta/\lambda$")
 axs[1].set_xlim(7e-4, 0.28)

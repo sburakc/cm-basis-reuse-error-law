@@ -6,3 +6,5 @@ mpmath==1.3.0
 # needed only for the second 3-D solver (src/ngsolve_efie.py, src/netgen_mesh.py, drivers/run_ngsolve.py)
 ngsolve==6.2.2608
 netgen-mesher==6.2.2608
+# needed only by the polygon drivers that build a mesh (src/polygon_geometry.py: mesh outside the structured band)
+gmsh==4.15.2

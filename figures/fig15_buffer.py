@@ -8,11 +8,11 @@ Plotted: max over the six excitations; depth 0 ... 0.104 lambda (m = 0 ... 6).  
 import numpy as np
 import style
 
-CASE = (("L1x1", "0.02", style.BLUE, "o", "-", r"$1\lambda$, $\Delta=0.02\lambda$"),
-         ("L1x1", "0.05", style.BLUE, "^", "-", r"$1\lambda$, $\Delta=0.05\lambda$"),
-         ("L1x1", "0.1", style.BLUE, "D", "-", r"$1\lambda$, $\Delta=0.1\lambda$"),
-         ("L2x2", "0.02", style.CINNABAR, "o", style.DASHED, r"$2\lambda$, $\Delta=0.02\lambda$"),
-         ("L2x2", "0.05", style.CINNABAR, "^", style.DASHED, r"$2\lambda$, $\Delta=0.05\lambda$"))
+CASE = (("L1x1", "0.02", style.BLUE, "o", "-", r"$1\lambda\times1\lambda$, $\Delta=0.02\lambda$"),
+         ("L1x1", "0.05", style.BLUE, "^", "-", r"$1\lambda\times1\lambda$, $\Delta=0.05\lambda$"),
+         ("L1x1", "0.1", style.BLUE, "D", "-", r"$1\lambda\times1\lambda$, $\Delta=0.1\lambda$"),
+         ("L2x2", "0.02", style.CINNABAR, "o", style.DASHED, r"$2\lambda\times2\lambda$, $\Delta=0.02\lambda$"),
+         ("L2x2", "0.05", style.CINNABAR, "^", style.DASHED, r"$2\lambda\times2\lambda$, $\Delta=0.05\lambda$"))
 fig, ax = style.figure(7.8, 1)
 for L, D, clr, mk, ls, name in CASE:
     g = style.J("studies", "results", "g5_%s_d1_D%s.json" % (L, D))

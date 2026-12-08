@@ -108,7 +108,7 @@ class Mesh:
         self.P = P
         self.cen = P.mean(1)
         cr = np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0])
-        self.field = 0.5 * np.linalg.norm(cr, axis=1)
+        self.area = 0.5 * np.linalg.norm(cr, axis=1)
         e = np.stack([P[:, 1] - P[:, 2], P[:, 2] - P[:, 0], P[:, 0] - P[:, 1]], 1)
         self.cap = np.linalg.norm(e, axis=2).max(1)
         self._rwg(n_first)
@@ -149,7 +149,7 @@ class Mesh:
         self.serb = np.stack([self.V[T[tp, lp]], self.V[T[tm, lm]]], 1)          # free vertices (N,2,3)
         self.sign = np.array([1.0, -1.0])
         # pref[n,s] = s l/(2A),  pc[n,s] = p - c
-        self.pref = self.sign[None, :] * self.extn[:, None] / (2 * self.field[self.tri_pm])
+        self.pref = self.sign[None, :] * self.extn[:, None] / (2 * self.area[self.tri_pm])
         self.pc = self.serb - self.cen[self.tri_pm]
 
 
@@ -214,8 +214,8 @@ def flap_add(V, T, xn, yn, sn, gamma):
     return np.concatenate([V, Vw], 0), np.concatenate([T, Tw], 0)
 
 
-def icosphere(nsub, a=1.0, field_equalize=True):
-    """Sphere mesh by icosahedron subdivision; field_equalize: scale so that the mesh area is 4 pi a^2."""
+def icosphere(nsub, a=1.0, area_equalize=True):
+    """Sphere mesh by icosahedron subdivision; area_equalize: scale so that the mesh area is 4 pi a^2."""
     t = (1 + 5 ** 0.5) / 2
     V = np.array([[-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0], [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
                   [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1]], float)
@@ -238,7 +238,7 @@ def icosphere(nsub, a=1.0, field_equalize=True):
             Tn += [[i, a_, c_], [j, b_, a_], [k, c_, b_], [a_, b_, c_]]
         V = np.array(Vl); T = np.array(Tn)
     V = V * a
-    if field_equalize:
+    if area_equalize:
         P = V[T]
         A = 0.5 * np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1).sum()
         V = V * np.sqrt(4 * np.pi * a * a / A)
@@ -296,7 +296,7 @@ def K_block(mesh, rows, cols, k=K0, setting=None, log=None):
         ay.update(setting)
     rows = np.asarray(rows); cols = np.asarray(cols)
     nr, nc = len(rows), len(cols)
-    P, cen, A, cap, T = mesh.P, mesh.cen, mesh.field, mesh.cap, mesh.T
+    P, cen, A, cap, T = mesh.P, mesh.cen, mesh.area, mesh.cap, mesh.T
     Kz = np.zeros((nr, nc), complex); K1 = np.zeros((nr, nc, 3), complex); K2 = np.zeros((nr, nc, 3), complex); K3 = np.zeros((nr, nc), complex)
     L7, w7 = tri7()
     # 1) all pairs: 7 x 7
@@ -467,8 +467,8 @@ def N_matrix(mesh, rh, k=K0, n=5, part=3.0e7):
     ch = max(1, int(part // (Nt * len(wq))))
     for i0 in range(0, M, ch):
         ph = np.exp(1j * k * np.einsum("mx,pqx->mpq", rh[i0:i0 + ch], rq)) * wq[None, None, :]
-        m0[i0:i0 + ch] = ph.sum(2) * mesh.field[None, :]
-        m1[i0:i0 + ch] = np.einsum("mpq,pqx->mpx", ph, dr) * mesh.field[None, :, None]
+        m0[i0:i0 + ch] = ph.sum(2) * mesh.area[None, :]
+        m1[i0:i0 + ch] = np.einsum("mpq,pqx->mpx", ph, dr) * mesh.area[None, :, None]
     Nm = np.zeros((M, mesh.N, 3), complex)
     for s in range(2):
         Tn = mesh.tri_pm[:, s]

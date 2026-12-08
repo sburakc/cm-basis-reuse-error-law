@@ -42,13 +42,13 @@ h = [Line2D([], [], ls="-", color=style.CINNABAR, label=r"flap, $1\lambda\times1
      Line2D([], [], marker="o", ls="-", color=style.DARKGREY, mfc=style.DARKGREY, label="E1"),
      Line2D([], [], marker="s", ls=style.DASHED, color=style.DARKGREY, mfc="white", label="E4"),
      Line2D([], [], color=style.DARKGREY, lw=0.5, ls=(0, (1, 2)), label=r"floor $\tau$; $N_a$")]
-ax.legend(handles=h, loc="lower left", ncol=2, bbox_to_anchor=(0.06, 0.0))
+ax.legend(handles=h, loc="lower left", ncol=2, bbox_to_anchor=(0.06, 0.0), **style.LEGEND_BACKGROUND)   # 2026-12-05: the N_a lines do not cross the legend
 ax.set_ylim(1e-6, 3)
 ax.set_yticks([1e-6, 1e-4, 1e-2, 1])
 ax.set_ylabel(r"$\varepsilon(N)$")
 style.panel_letter(ax, "a", x=0.955)
 bx.set_ylim(1e-6, 1e4)
-bx.set_yticks([1e-5, 1e-2, 1e1, 1e4]); bx.set_yticklabels([r"$10^{-5}$", r"$0.01$", r"$10$", r"$10^{4}$"])
+bx.set_yticks([1e-5, 1e-2, 1e1, 1e4]); bx.set_yticklabels([r"$10^{-5}$", r"$10^{-2}$", r"$10^{1}$", r"$10^{4}$"])
 bx.set_ylabel(r"$|\varepsilon(N)/\tau-1|$ (%)")
 bx.set_xlabel(r"number of modes $N$")
 bx.set_xlim(0, 162)

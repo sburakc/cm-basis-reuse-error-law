@@ -26,9 +26,9 @@ for th, clr, mk in zip((0.0, 30.0, 60.0), style.COLORS3, style.MARKER3):
     bx.loglog(D, np.abs(C2 / Cm - 1) * 100, marker=mk, ls="-", lw=style.STRIP, color=clr, mfc="white", ms=3.0)
     bx.loglog(D, np.abs(C1 / Cm - 1) * 100, ls=style.DASHED, lw=style.STRIP, color=clr)
     summary[th] = dict(C1=C1, leading_percent=[float("%.3g" % v) for v in np.abs(C1 / Cm - 1) * 100], second_percent=[float("%.3g" % v) for v in np.abs(C2 / Cm - 1) * 100])
-h = [Line2D([], [], marker=mk, ls="-", color=c, mfc=c, label=r"$\theta_i=%d^\circ$" % th) for th, c, mk in zip((0, 30, 60), style.COLORS3, style.MARKER3)]
+h = [Line2D([], [], marker=mk, ls="-", color=c, mfc=c, label=r"$\theta_i=%d^{\!\circ}$" % th) for th, c, mk in zip((0, 30, 60), style.COLORS3, style.MARKER3)]
 h += [Line2D([], [], marker="o", ls="-", color=style.DARKGREY, mfc=style.DARKGREY, label="MoM"),
-      Line2D([], [], marker="o", ls=style.DASHED, color=style.DARKGREY, mfc="white", label="second-order form"),
+      Line2D([], [], marker="o", ls=style.DASHED, color=style.DARKGREY, mfc="white", label="two-term form"),
       Line2D([], [], ls=(0, (1, 2)), lw=0.6, color=style.DARKGREY, label=r"leading order, $C_{\mathrm{TM}}$")]
 ax.legend(handles=h, loc="upper left", ncol=2)
 ax.set_ylabel(r"$C=\tau\,(kw)^{1/2}/(k\Delta)^{3/2}$")
@@ -38,7 +38,7 @@ style.strip_axis(bx, 1e-3, 1e3, lbl="difference (%)")
 bx.set_yticks([1e-3, 1e-1, 1e1]); bx.set_yticklabels(["0.001", "0.1", "10"])
 bx.set_xlabel(r"$\Delta/\lambda$")
 bx.set_xlim(7e-6, 0.3)
-bx.legend(handles=[Line2D([], [], marker="o", ls="-", lw=style.STRIP, color=style.DARKGREY, mfc="white", ms=3.0, label="second order $-$ MoM"),
+bx.legend(handles=[Line2D([], [], marker="o", ls="-", lw=style.STRIP, color=style.DARKGREY, mfc="white", ms=3.0, label="two-term $-$ MoM"),
                    Line2D([], [], ls=style.DASHED, lw=style.STRIP, color=style.DARKGREY, label="leading order $-$ MoM")], loc="upper left", ncol=2)
 style.panel_letter(bx, "b", x=0.955)
 style.save(fig, "fig03_floor_TM")

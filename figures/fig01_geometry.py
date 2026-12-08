@@ -54,12 +54,13 @@ axa.add_patch(Arc((ex, 0), 2 * rg, 2 * rg, theta1=0, theta2=np.degrees(gam), lw=
 axa.text(ex + 1.42, 0.19, r"$\gamma=p\pi$", ha="center", va="center")
 # flap length Delta (dimension line parallel to the flap, on the outer side)
 nx, ny = -np.sin(gam), np.cos(gam)
-of = 0.17
+of = 0.22   # 5.12: the end of the dimension arrow stays clear of the rho ray (third check)
 p0 = (ex + of * nx, of * ny); p1 = (ex + D * np.cos(gam) + of * nx, D * np.sin(gam) + of * ny)
 axa.annotate("", xy=p0, xytext=p1, arrowprops=dict(arrowstyle="<|-|>", lw=0.5, color=BLACK, mutation_scale=5, shrinkA=0, shrinkB=0))
-axa.text(0.5 * (p0[0] + p1[0]) - 0.17, 0.5 * (p0[1] + p1[1]) + 0.24, r"$\Delta$", ha="center", va="center")
+# Delta label near the outer end of the dimension line, right of the dashed extension of the incident ray (no overlap)
+axa.text(ex + 0.72, 0.94, r"$\Delta$", ha="center", va="center")
 # observation point P(rho, phi): phi is measured from the upper face (the -x direction from the edge)
-phi = np.radians(66.0); rho = 2.55
+phi = np.radians(48.0); rho = 2.55   # 5.12: 66 -> 48 degrees; the ray stays away from the end of the Delta dimension arrow
 P = (ex - rho * np.cos(phi), rho * np.sin(phi))
 axa.plot([ex, P[0]], [0, P[1]], color=BLACK, lw=0.7, zorder=2)
 axa.plot([P[0]], [P[1]], "o", color=BLACK, ms=2.6, zorder=5)
@@ -117,7 +118,12 @@ def plate(ax, Lx, Ly, Dz, y0, y1, letter, local):
     m = 0.5 * (a + b)
     ax.text(m[0] - 0.10, m[1] + 0.12, r"$L_y$", ha="center", va="bottom")
     # Delta
-    a = pr(Lx / 2, y1) + np.array([0.13, 0.0]); b = pr(Lx / 2, y1, Dz) + np.array([0.13, 0.0])
+    # for the local flap the dimension arrow is placed outside the corner of the plate (no overlap with the corner edge); thin extension lines
+    dx = 0.42 if local else 0.13
+    a = pr(Lx / 2, y1) + np.array([dx, 0.0]); b = pr(Lx / 2, y1, Dz) + np.array([dx, 0.0])
+    if local:
+        for q in (pr(Lx / 2, y1), pr(Lx / 2, y1, Dz)):
+            ax.plot([q[0] + 0.04, q[0] + dx + 0.05], [q[1], q[1]], color=BLACK, lw=0.4, zorder=5)
     ax.annotate("", xy=a, xytext=b, arrowprops=dict(arrowstyle="<|-|>", lw=0.5, color=BLACK, mutation_scale=4, shrinkA=0, shrinkB=0))
     ax.text(b[0] + 0.12, b[1] + 0.04, r"$\Delta$", ha="left", va="center")
     if local:

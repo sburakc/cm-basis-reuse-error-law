@@ -163,13 +163,13 @@ def quad_points(mesh, order=6):
     wref = np.array(ir.weights)
     pts = mesh.MapToAllElements(ir, ng.BND)
     xyz = np.array(ng.CF((ng.x, ng.y, ng.z))(pts)).real.reshape(-1, 3)
-    field = []
+    area = []
     for el in mesh.Elements(ng.BND):
         p = np.array([mesh[vv].point for vv in el.vertices])
-        field.append(0.5 * np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])))
-    field = np.array(field)
-    w = (2 * field[:, None] * wref[None, :]).ravel()
-    return pts, xyz, w, field
+        area.append(0.5 * np.linalg.norm(np.cross(p[1] - p[0], p[2] - p[0])))
+    area = np.array(area)
+    w = (2 * area[:, None] * wref[None, :]).ravel()
+    return pts, xyz, w, area
 
 
 def current_point(Y, I, kn=None, order=6):
@@ -283,7 +283,7 @@ def solution_full(Y, kq, rhi, ehi, far_order=6, log=print, saving_threshold=5000
     nF = np.sqrt(np.sum(wq * (np.abs(F1t) ** 2 + np.abs(F1p) ** 2), 0))
     tau = np.sqrt(np.sum(wq * (np.abs(F1t - Pt) ** 2 + np.abs(F1p - Pp) ** 2), 0)) / nF
     log("NG solution: %d excitation (+mirror), residual %.1e, optical theorem max dev %.1e, elapsed %.1f s" % (m, res, np.abs(opt - 1).max(), time.time() - t0))
-    return dict(Ft=F1t, Fp=F1p, Ft_mirror=Fmt, Fp_mirror=Fmp, tau=tau, normF=nF, optical=opt, residual=float(res), I=I, field=float(w.sum()))
+    return dict(Ft=F1t, Fp=F1p, Ft_mirror=Fmt, Fp_mirror=Fmp, tau=tau, normF=nF, optical=opt, residual=float(res), I=I, area=float(w.sum()))
 
 
 def backscatter(Y, rhi, ehi, I_col, far_order=6):

@@ -1,0 +1,160 @@
+{
+ "written": "2026-12-03 17:34:44",
+ "case": "PREREGISTRATION. No 3-D MoM computation had been made when this file was written (the engine was not yet written). The numbers are only the output of the closed-form script cf_pred.py (not shipped).",
+ "geometry": {
+  "A": "PEC plate, z=0, |x|<=Lx/2, |y|<=Ly/2",
+  "B": "A + flap of height Delta along the edge x=+Lx/2, on the +z side (90 degrees; 45 if time allows)",
+  "opposite_case": "same Delta, in-plane extension (gamma=0)",
+  "P1": "Lx=Ly=1 lambda (main)",
+  "P2": "Lx=2 (normal to the edge), Ly=1 lambda (second size, binding)",
+  "P3": "Lx=1, Ly=2 lambda (optional)"
+ },
+ "excitations": {
+  "E1": "theta_i=0, E//y (parallel to the edge; TM type)",
+  "E2": "theta_i=0, E//x (H parallel to the edge; TE type)",
+  "E3": "theta_i=30, phi_i=0 (plane normal to the edge, from the flap side), E//y",
+  "E4": "same direction, theta polarization (H//y)",
+  "E5": "theta_i=45, phi_i=60 (oblique), theta polarization",
+  "E6": "same direction, phi polarization"
+ },
+ "Delta_lambda": [
+  0.02,
+  0.035,
+  0.05,
+  0.07,
+  0.1,
+  0.2
+ ],
+ "definitions": {
+  "eps(N)": "||Pi_N T_B conj(Pi_N) a - T_B a|| / ||T_B a||, full sphere, vector L2 (far-field error of eq. 26 of the prior work)",
+  "tau": "modefree floor: ||F_B(a) - Pi_+ F_B(a_+)|| / ||F_B(a)||, Pi_+ = mirror-even (z -> -z) projection",
+  "N_max": "number of modes with |lambda_n| <= 1e8 (confidence limit of double precision)",
+  "N_a": "smallest N for which the truncation error of A itself (worst of the 6 excitations) is <= 1e-4",
+  "N_b": "min(2 N_a, N_max)",
+  "C": "tau (k Lx)^{1/2} / (k Delta)^{3/2}; Lx = plate size NORMAL to the flapped edge"
+ },
+ "preds": {
+  "O1": {
+   "flap": "for every Delta and excitation |eps(N_b)/eps(N_a) - 1| <= 0.10 and |eps(N_b)/tau - 1| <= 0.10",
+   "plane_inner": "for every Delta and excitation eps(N_b)/eps(N_a) <= 0.1 and tau <= 1e-8",
+   "note": "if N_max < 1.5 N_a, O1 counts as 'not testable' (the threshold does not change)"
+  },
+  "O2": {
+   "exponent": 1.5,
+   "threshold": 0.1,
+   "meas": "least-squares slope of ln tau vs ln Delta, Delta/lambda = 0.02, 0.035, 0.05, 0.07, 0.1; each of the six excitations; only points with demonstrated mesh convergence (two mesh levels <= 5%; otherwise Richardson + explicit note)",
+   "expectation_not_binding": "slope above 3/2 for the TM type (E1, E3) (1.545 in 2-D), 1.47-1.50 for the TE type"
+  },
+  "O3_SA": {
+   "lbl": "BINDING. Semi-analytic: only the MoM solution of A (edge coefficients JJ(y), QQ(y), for each incidence direction) + Q(p), q2(p); no free parameter",
+   "meas": "Delta = 0.02 lambda, 90 deg flap, P1, six excitations: tau_meas / tau_SA2 in [0.8, 1.2]",
+   "numbers": "results/prereg_sa.json (from the MoM of the flat plate; to be written BEFORE the first flapped run)",
+   "extraction_rule": "JJ_j = area integral of J_y in row j from the edge to the depth d_m / (h_y 2 sqrt(d_m)); value at d=0 of the linear fit in d over m = 2..6 cells; QQ_j by the same rule from the charge. Rule fixed before the results were seen."
+  },
+  "O3_CF": {
+   "lbl": "WEAK PREDICTION. Uncertain steps: (i) half-plane edge coefficient (on the 1 lambda plate the other edges and the corners are ignored; in 2-D TE a 33% deviation had been seen at w=1 lambda, 60 degrees), (ii) uniform amplitude along the edge (at the corner J_y -> 0, the charge grows), (iii) physical-optics denominator 2 Lx Ly cos(theta_i)",
+   "meas": "Delta = 0.02 lambda: tau_meas / tau_CF2 in [0.8, 1.2]",
+   "tau_CF2_P1_Delta0.02": {
+    "E1": 0.010576415897040458,
+    "E2": 0.005329728439350217,
+    "E3": 0.011288602864037692,
+    "E4": 0.00537735586441941,
+    "E5": 0.008326358939577828,
+    "E6": 0.00759328914943426
+   },
+   "C_CF1_P1": {
+    "E1": 0.5349926908351338,
+    "E2": 0.29990259216459686,
+    "E3": 0.570756540207072,
+    "E4": 0.329526442130291,
+    "E5": 0.4360488286552249,
+    "E6": 0.41030137210632434
+   },
+   "tau_CF2_P1_tum_Delta": {
+    "E1": {
+     "0.02": 0.010576415897040458,
+     "0.035": 0.02545117739184854,
+     "0.05": 0.04486034494735997,
+     "0.07": 0.07704971342546553,
+     "0.1": 0.13775640766875472,
+     "0.2": 0.4375819973495757
+    },
+    "E2": {
+     "0.02": 0.005329728439350217,
+     "0.035": 0.01233849400527544,
+     "0.05": 0.0210676014731516,
+     "0.07": 0.03489853112303932,
+     "0.1": 0.05958817546000477,
+     "0.2": 0.1685408117852128
+    },
+    "E3": {
+     "0.02": 0.011288602864037692,
+     "0.035": 0.027112044814173064,
+     "0.05": 0.04769078312847245,
+     "0.07": 0.08169423671338746,
+     "0.1": 0.14551565021616486,
+     "0.2": 0.4574564607148992
+    },
+    "E4": {
+     "0.02": 0.00537735586441941,
+     "0.035": 0.012201328140868018,
+     "0.05": 0.02056926225401937,
+     "0.07": 0.0337172418428229,
+     "0.1": 0.057163767426690645,
+     "0.2": 0.16392085357753608
+    },
+    "E5": {
+     "0.02": 0.008326358939577828,
+     "0.035": 0.019840294325522423,
+     "0.05": 0.03471742271101518,
+     "0.07": 0.0591841346534335,
+     "0.1": 0.1049246850381026,
+     "0.2": 0.3277090363019106
+    },
+    "E6": {
+     "0.02": 0.00759328914943426,
+     "0.035": 0.017858209916556223,
+     "0.05": 0.03090419717317681,
+     "0.07": 0.05200855345294654,
+     "0.1": 0.09068242587127069,
+     "0.2": 0.2715622062644156
+    }
+   },
+   "long_edge_limit": "incidence in the normal plane, long edge: C -> 2-D constants (E//edge: C_TM = 0.5184; H//edge: C_TE = 0.2993); general polarization: C^2 = cos^2(psi) C_TM^2 + sin^2(psi) C_TE^2"
+  },
+  "O4": {
+   "a_binding": "also for P2: tau_meas / tau_SA2 in [0.8, 1.2] (Delta = 0.02 lambda, six excitations)",
+   "b_binding": "rho = tau(P2)/tau(P1) (same Delta, same excitation): measured rho within +-15% of the SA prediction rho_SA",
+   "c_weak_CF": "rho = 2^{-1/2} = 0.707 (+-20%: [0.566, 0.849]); floor independent of the edge length Ly, scales with the size normal to the edge as (k Lx)^{-1/2}",
+   "P3_optional_CF": {
+    "E1": 0.9868433909870367,
+    "E2": 0.9982334618354258,
+    "E3": 0.9895787436005978,
+    "E4": 0.9895787436005923,
+    "E5": 0.9108591468558388,
+    "E6": 0.913157058188254
+   }
+  },
+  "extra_45_deg_weak": {
+   "ratio_45_90_leading": 0.8417103312040044,
+   "CF2_ratio_Delta0.02": {
+    "E1": 0.7999913458088768,
+    "E2": 0.8417103312040044,
+    "E3": 0.8009840499451716,
+    "E4": 0.8712090928004605,
+    "E5": 0.8120124695173376,
+    "E6": 0.8251887077844982
+   },
+   "threshold": "+-0.1"
+  }
+ },
+ "engine_check_thresholds": {
+  "Mie_sphere": "bistatic pattern relative L2 <= 2e-2 (1280 triangles), decrease with h^2; total scattering cross section <= 1%",
+  "ReZ_with_SHS": "<= 1e-4 relative (Frobenius)",
+  "reciprocity": "<= 1e-10",
+  "mesh": "tau two level <= %5",
+  "CM": "X I = lambda R I residual and G^H G - I <= 1e-8 (N <= N_max); P^AAA diagonal outside <= 1e-6",
+  "identity_d": "N <= 20 for <= 1e-4"
+ },
+ "rule": "The thresholds are not changed afterwards. If a prediction fails, FAILED is written."
+}

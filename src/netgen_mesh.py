@@ -49,7 +49,7 @@ def quality(V, T):
     A = 0.5 * np.linalg.norm(np.cross(P[:, 1] - P[:, 0], P[:, 2] - P[:, 0]), axis=1)
     aspect = e.max(1) ** 2 * np.sqrt(3) / (4 * A)            # equilateral = 1
     kan = P[:, :, 2].max(1) > 1e-9
-    return dict(triangle=int(len(T)), node=int(len(V)), flap_triangle=int(kan.sum()), field=float(A.sum()), edge_min=float(e.min()), edge_max=float(e.max()),
+    return dict(triangle=int(len(T)), node=int(len(V)), flap_triangle=int(kan.sum()), area=float(A.sum()), edge_min=float(e.min()), edge_max=float(e.max()),
                 flap_edge_avg=float(e[kan].mean()) if kan.any() else 0.0, aspect_max=float(aspect.max()), unused_node=int(len(V) - len(np.unique(T))))
 
 
